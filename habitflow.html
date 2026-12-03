@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HabitFlow+ case study — Shreejata Mukherjee</title>
+<meta name="description" content="Building, shipping and honestly auditing HabitFlow+, a full-stack habit tracker with an AI coach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Inter:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html">Shreejata<span>.</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a class="link" href="index.html#work">Work</a></li>
+        <li class="hide-sm"><a class="link" href="index.html#approach">Approach</a></li>
+        <li><a class="link" href="index.html#about">About</a></li>
+        <li><a class="link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="cs-hero">
+    <span class="blob b1" aria-hidden="true"></span>
+    <span class="blob b3" aria-hidden="true"></span>
+    <div class="wrap">
+      <a class="back" href="index.html#work"><span aria-hidden="true">←</span> All work</a>
+      <p class="eyebrow">Case study · HabitFlow+</p>
+      <h1>Shipping a habit tracker, then <em>auditing</em> it like a stranger would</h1>
+      <p class="lede">HabitFlow+ is a habit-tracking web app with streaks, XP, analytics and an AI coach. It was a team assignment for a Web Programming course, but I designed and built all of it myself. Months later, I took it from my laptop to a live product, then reviewed it the way a hiring manager would.</p>
+      <dl class="overview">
+        <div><dt>My role</dt><dd>Everything: product, UI, all 20 pages, API, database, AI and deployment</dd></div>
+        <div><dt>Timeline</dt><dd>Mar–Jun 2026 build · Dec 2026 deployment and audit</dd></div>
+        <div><dt>Stack</dt><dd>HTML, CSS, JS · Node.js + Express · MongoDB Atlas · Claude API</dd></div>
+        <div><dt>Type</dt><dd>Course project, built solo. Concept stage: no user research yet</dd></div>
+      </dl>
+      <div class="tldr">
+        <p class="tldr-k">In short</p>
+        <p>I built 17 features before I understood the problem. Shipping the app surfaced eight deployment bugs, and auditing it surfaced invented statistics and an "ML" feature that wasn't ML. I fixed what hurt trust first, and set out how I'd test whether the app actually helps people keep habits.</p>
+      </div>
+      <p style="margin-top:18px;font-size:15px;color:var(--ink-2)">Live app: <a class="ext" href="https://shreejatamukherjee2006-ux.github.io/website/" target="_blank" rel="noopener">shreejatamukherjee2006-ux.github.io/website ↗</a></p>
+    </div>
+  </section>
+
+  <div class="wrap cs-body">
+    <aside class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#problem">The problem</a></li>
+        <li><a href="#research">Users &amp; research</a></li>
+        <li><a href="#decisions">Product decisions</a></li>
+        <li><a href="#audit">Design audit</a></li>
+        <li><a href="#build">Build</a></li>
+        <li><a href="#shipping">Shipping it</a></li>
+        <li><a href="#evaluation">Evaluation plan</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+      </ol>
+    </aside>
+
+    <article class="cs-main">
+      <figure class="shot shot-lg">
+          <div class="frame"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">shreejatamukherjee2006-ux.github.io/website</span></div>
+          <a href="images/hf-dashboard.jpg" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="images/hf-dashboard.jpg" width="1600" height="740" loading="lazy" alt="HabitFlow+ dashboard on desktop: stat cards, add-habit form, category filters and two habits with Done buttons"></a>
+          <figcaption>The dashboard: today's stats, a one-line form to add a habit, category filters, and one tap to mark a habit done.</figcaption>
+        </figure>
+
+      <section id="problem">
+        <h2><span class="n">01</span>The problem</h2>
+        <p>When schedules get busy, habits are the first thing to go, and health habits usually go before work does. Remembering to open a separate tracker is one more task on an already full day.</p>
+        <p>I check my phone many times an hour anyway. If logging a habit happens where my attention already is, it costs almost nothing. An AI coach could also help plan habits around a busy day instead of leaving that to willpower.</p>
+        <p class="pull">Hypothesis, not yet validated: busy students let health habits slip because tracking takes effort they don't have. A tracker that's always at hand and suggests realistic plans will help them keep going.</p>
+        <p>This comes from my own experience, not research. "I check my phone constantly" is a personal observation, not a measured fact, so the rest of this case study treats the hypothesis as something to test.</p>
+        <div class="phones">
+          <figure class="shot">
+          <div class="frame"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">shreejatamukherjee2006-ux.github.io/website</span></div>
+          <a href="images/hf-mobile.jpg" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="images/hf-mobile.jpg" width="600" height="1194" loading="lazy" alt="HabitFlow+ dashboard on a phone browser, greeting the user with today's stats"></a>
+          <figcaption>On a phone it works in the browser, but there's no app icon or notification to bring people back.</figcaption>
+        </figure>
+          <figure class="shot">
+          <div class="frame"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">shreejatamukherjee2006-ux.github.io/website</span></div>
+          <a href="images/hf-menu-mobile.jpg" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="images/hf-menu-mobile.jpg" width="600" height="1194" loading="lazy" alt="The Features menu open on a phone, listing Track, Productivity and AI Features groups over the dashboard"></a>
+          <figcaption>The Features menu on a phone: grouped, but long, and it covers the dashboard.</figcaption>
+        </figure>
+        </div>
+      </section>
+
+      <section id="research">
+        <h2><span class="n">02</span>Users &amp; research</h2>
+        <p><strong>I did no user research.</strong> I chose the features without interviews, surveys or testing. These are the assumptions the product rests on, and the cheapest way to test each:</p>
+        <div class="tbl" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Assumption</th><th scope="col">Risk if wrong</th><th scope="col">How to test it</th></tr></thead><tbody><tr><td>The main user is a busy student or young professional whose health habits slip when work piles up</td><td>Designed for the wrong person</td><td>5 short interviews with students who've tried and dropped a habit tracker</td></tr><tr><td>People drop habits after a missed day, not at the start</td><td>Focused on the wrong moment</td><td>Walk interviewees through the last habit they abandoned, day by day</td></tr><tr><td>Game elements (XP, boss battles, leaderboards) keep people going</td><td>5 feature pages that add load without helping</td><td>Usability test: do people notice and use them unprompted?</td></tr><tr><td>AI coaching is more useful than a simple reminder</td><td>The costliest feature brings the least value</td><td>Compare which of the two people choose to open over a week</td></tr></tbody></table></div>
+        <p>The intended user is a busy student like me, mostly on a phone. That's a <strong>hypothetical persona</strong>, not a researched one.</p>
+      </section>
+
+      <section id="decisions">
+        <h2><span class="n">03</span>Key product decisions</h2>
+        <p>The app has 17 features, and looking back, <strong>that breadth is its biggest product weakness.</strong> The core loop is small: add a habit, mark it done, watch the streak grow, review progress. Everything else was built around that loop without evidence of which parts help someone recover from a missed day.</p>
+        <div class="tbl" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Group</th><th scope="col">Pages</th><th scope="col">Tie to the problem</th></tr></thead><tbody><tr><td>Core tracking</td><td>Dashboard, Calendar, Routines, Focus Timer</td><td>Direct: the loop itself</td></tr><tr><td>Reflection</td><td>Analytics, Weekly Report, Journal, Roadmap</td><td>Plausible: helps people notice slipping</td></tr><tr><td>Motivation</td><td>Boss Battle, Challenges, Leaderboard, Accountability Partner, Photo Proof</td><td>Untested: could motivate or distract</td></tr><tr><td>AI</td><td>Habit Coach, Habit Planner, AI Suggestions, Assistant chat</td><td>Untested, and the only part with a running cost per use</td></tr></tbody></table></div>
+        <p><strong>What I'd do differently:</strong> design the one moment the hypothesis is about, the day after a miss, first. For example, show a missed habit with a "restart today" prompt instead of a broken streak, and hold the other pages until testing shows they're needed.</p>
+        <p><strong>Navigation:</strong> the top bar stays short (Dashboard, Analytics, Features, Profile), with everything else in a grouped Features menu. That works on desktop, but on a phone the open menu becomes a long list that covers the dashboard, exactly where the problem statement says people use the app.</p>
+      </section>
+
+      <section id="audit">
+        <h2><span class="n">04</span>Design audit</h2>
+        <p>When I reviewed the live app as a stranger would, five issues stood out. <strong>Two of them hurt trust more than usability.</strong></p>
+        <ul class="audits">
+          <li class="audit">
+            <div class="audit-top"><b>Invented social proof</b><span class="status st-done">Done</span></div>
+            <p><strong>Evidence:</strong> The landing page showed “10K+ Active Users”, “94% Retention Rate” and “4.9★” for an app with no users.</p>
+            <p><strong>Principle:</strong> Trust and credibility</p>
+            <p><strong>Fix:</strong> Replaced with what the app actually does: 17 tools, 5 categories, an AI coach, free.</p>
+          </li>
+          <li class="audit">
+            <div class="audit-top"><b>“ML Predictions” isn't ML</b><span class="status st-part">Partly done</span></div>
+            <p><strong>Evidence:</strong> The score is a hand-written rule, and its “% confidence” isn't a real confidence value.</p>
+            <p><strong>Principle:</strong> Honest system status; match the user's mental model</p>
+            <p><strong>Fix:</strong> Rename to “Today's outlook” and explain what it's based on. Landing page fixed; the dashboard still says “% confidence”.</p>
+          </li>
+          <li class="audit">
+            <div class="audit-top"><b>Vague error message</b><span class="status st-todo">To do</span></div>
+            <p><strong>Evidence:</strong> Every failure shows “Cannot connect to server”.</p>
+            <p><strong>Principle:</strong> Nielsen #9: help users recognise and recover from errors</p>
+            <p><strong>Fix:</strong> Separate messages for offline, wrong password, email taken and server error.</p>
+          </li>
+          <li class="audit">
+            <div class="audit-top"><b>Silent cold start</b><span class="status st-todo">To do</span></div>
+            <p><strong>Evidence:</strong> The free API sleeps when idle; the first login can take up to a minute with no feedback.</p>
+            <p><strong>Principle:</strong> Nielsen #1: visibility of system status</p>
+            <p><strong>Fix:</strong> A “waking up the server” message with a progress hint.</p>
+          </li>
+          <li class="audit">
+            <div class="audit-top"><b>Long Features menu on mobile</b><span class="status st-todo">To do</span></div>
+            <p><strong>Evidence:</strong> On a phone, the open menu is a long list that covers the dashboard.</p>
+            <p><strong>Principle:</strong> Cognitive load; Hick's law</p>
+            <p><strong>Fix:</strong> A bottom bar for the core actions on mobile; keep the rest one tap away.</p>
+          </li>
+        </ul>
+        <h3 class="cs-h3">Found while taking screenshots</h3>
+        <p><strong>Empty states give no guidance.</strong> With no completions yet, Analytics shows 0%, an empty weekly chart and a blank category chart. A new user's first look at their progress is a page of zeros.</p>
+        <figure class="shot">
+          <div class="frame"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">shreejatamukherjee2006-ux.github.io/website</span></div>
+          <a href="images/hf-analytics-empty.jpg" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="images/hf-analytics-empty.jpg" width="1600" height="740" loading="lazy" alt="Analytics page for a new user: 0% completion rate and empty weekly and category charts"></a>
+          <figcaption>Analytics for a new user: every number is zero and both charts are empty, with no next step.</figcaption>
+        </figure>
+        <p><strong>Two AI chats in two places.</strong> The dashboard has a "Habit AI Assistant" and a separate page has "Coach Aria". They do similar jobs, so users have to guess which one to use.</p>
+        <div class="shot-grid">
+          <figure class="shot">
+          <div class="frame"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">shreejatamukherjee2006-ux.github.io/website</span></div>
+          <a href="images/hf-assistant.jpg" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="images/hf-assistant.jpg" width="1600" height="740" loading="lazy" alt="Habit AI Assistant chat on the dashboard"></a>
+          <figcaption>The dashboard's Habit AI Assistant.</figcaption>
+        </figure>
+          <figure class="shot">
+          <div class="frame"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">shreejatamukherjee2006-ux.github.io/website</span></div>
+          <a href="images/hf-coach.jpg" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="images/hf-coach.jpg" width="1600" height="740" loading="lazy" alt="Coach Aria AI coach page with the user's stats beside the chat"></a>
+          <figcaption>Coach Aria: the stronger design, because it shows the data its advice is based on.</figcaption>
+        </figure>
+        </div>
+        <div class="private">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2b1f17" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg>
+          <p><strong>Not yet assessed:</strong> colour contrast, keyboard navigation and screen-reader support. The UI uses emoji as navigation icons, which screen readers may announce confusingly. I haven't tested this, so the app makes no accessibility claim yet.</p>
+        </div>
+      </section>
+
+      <section id="build">
+        <h2><span class="n">05</span>Build &amp; architecture</h2>
+        <p>HabitFlow+ is a static frontend talking to one Express API. The API stores data in MongoDB and calls Claude for the AI features. The frontend never talks to the database or the AI directly, so secrets stay on the server.</p>
+        <figure class="shot diagram">
+          <a href="images/hf-architecture.jpg" target="_blank" rel="noopener" aria-label="Open full-size diagram"><img src="images/hf-architecture.jpg" width="1344" height="530" loading="lazy" alt="Architecture: a frontend on GitHub Pages calls an Express API on Render over HTTPS; the API uses MongoDB Atlas for users and habits and the Anthropic Claude API for the coach, planner, suggestions and chat, with a local db.json fallback during development."></a>
+        </figure>
+        <h3 class="cs-h3">The prediction feature, honestly</h3>
+        <p>The dashboard shows whether you're "likely to complete" a habit today, with a "% confidence". It's a hand-written score: start at 50, add points for streaks and completions, subtract 10 on weekends. An ML prototype (logistic regression) exists in the code but isn't used, and <strong>it couldn't work as written</strong>: it trained only on completed days, so it never saw a missed day to learn from. Until there's real data on both outcomes, the honest move is to present the score as a simple rule, not as AI.</p>
+      </section>
+
+      <section id="shipping">
+        <h2><span class="n">06</span>Shipping it</h2>
+        <p>At the end of the course, the app only worked on my laptop. Getting it live in December 2026 turned up eight problems, worked through in one session with help from an AI assistant. Each fix is one I can explain step by step.</p>
+        <div class="tbl" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Problem</th><th scope="col">Cause</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Every API call failed</td><td>A missing “/” in 29 URLs (vercel.appapi instead of vercel.app/api)</td><td>Fixed the typo everywhere</td></tr><tr><td>Backend address hard-coded in 21 files</td><td>Copy-pasted URLs</td><td>One API setting in app.js that picks localhost or the live server</td></tr><tr><td>Live backend didn't exist</td><td>Code was pushed to GitHub but never deployed</td><td>Deployed the Express API to Render</td></tr><tr><td>Database unavailable</td><td>The free MongoDB Atlas cluster had paused</td><td>Resumed it and allowed access for the host</td></tr><tr><td>querySrv ECONNREFUSED on Windows</td><td>The router refused the DNS lookup MongoDB needs</td><td>Pointed Node's DNS at public resolvers; added error logging</td></tr><tr><td>Secrets in old git history</td><td>An early commit included the .env file</td><td>Rotated the database password and JWT secret</td></tr><tr><td>6,902 library files in the repo</td><td>node_modules had been committed</td><td>Removed it from git tracking</td></tr><tr><td>GitHub had newer work than the laptop</td><td>Changes uploaded through the GitHub website</td><td>Merged GitHub's version with the fixes before pushing</td></tr></tbody></table></div>
+        <p><strong>Why Render, not Vercel:</strong> the server starts on a local fallback database and switches to MongoDB once connected. On Vercel's short-lived functions, early requests would hit a file it can't write to. Render runs the server continuously. The trade-off is that the free plan sleeps after 15 minutes idle, which causes the cold start in the audit.</p>
+        <div class="phones single">
+          <figure class="shot">
+          <div class="frame"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">shreejatamukherjee2006-ux.github.io/website</span></div>
+          <a href="images/hf-login-mobile.jpg" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="images/hf-login-mobile.jpg" width="600" height="1194" loading="lazy" alt="HabitFlow+ login screen on a phone, served from GitHub Pages"></a>
+          <figcaption>The live app on a phone, served from GitHub Pages.</figcaption>
+        </figure>
+        </div>
+      </section>
+
+      <section id="evaluation">
+        <h2><span class="n">07</span>Evaluation plan</h2>
+        <p>There are no results yet: the app has no real users. This is how I'd find out whether it works, starting with the cheapest test.</p>
+        <ol class="steps">
+          <li><b>Usability test with 5 students</b><span>Sign up, create a habit, mark it done, find last week's progress, recover after a missed day. Measure task success, time on task and where people hesitate.</span></li>
+          <li><b>A one-week diary study</b><span>The same people use the live app. Note which pages they open and which they never find.</span></li>
+          <li><b>Product metrics, once there are users</b><span>Activation, day-7 retention, recovery rate and AI usage per user.</span></li>
+        </ol>
+        <div class="tbl" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Metric</th><th scope="col">Definition</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><td>Activation</td><td>Created a habit and completed it at least once on day 1</td><td>Shows the first-use flow works</td></tr><tr><td>Day-7 retention</td><td>Still completing at least one habit a week later</td><td>The habit problem is about lasting</td></tr><tr><td><strong>Recovery rate</strong></td><td>Completed a habit within 2 days after missing it</td><td>Tests the core hypothesis directly</td></tr><tr><td>AI usage per user</td><td>Coach or planner requests per active user</td><td>Value against the only per-use cost</td></tr></tbody></table></div>
+        <p>Recovery rate matters most. If it doesn't improve, the app is a nice tracker that hasn't solved the problem it set out to solve.</p>
+      </section>
+
+      <section id="reflection">
+        <h2><span class="n">08</span>Reflection</h2>
+        <p class="pull">The biggest lesson: I built features before I understood the problem.</p>
+        <p>Seventeen features felt impressive in a course demo. In a real review, though, the first question is which one solves the user's problem, and I had no evidence for any of them.</p>
+        <ul class="plist">
+          <li><b>Honesty is a design decision</b><span>Invented stats and a rule labelled as “ML” undermine trust in everything else on the page.</span></li>
+          <li><b>Shipping is part of the work</b><span>Half the bugs only showed up when the app left my laptop.</span></li>
+          <li><b>Small fixes compound</b><span>One shared setting replaced 29 copies of the same URL, so that whole class of typo can't happen again.</span></li>
+          <li><b>Next, in order</b><span>Remove “% confidence”, run the 5-person test, redesign the missed-day moment, fix errors and cold start, then empty states and the mobile bar.</span></li>
+        </ul>
+      </section>
+
+      <div class="next-cs">
+        <a class="back" href="koemere.html" style="margin:0"><span aria-hidden="true">←</span> Koemere case study</a>
+        <a class="btn btn-primary" href="https://shreejatamukherjee2006-ux.github.io/website/" target="_blank" rel="noopener">Try the live app <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="contact" id="contact" style="margin-top:0">
+  <div class="wrap">
+    <h2>Let's <em>talk</em>.</h2>
+    <p>I'm looking for internships in product, UX research and operations. If you're hiring, or just want to compare notes, I'd love to hear from you.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:shreejatamukherjee2006@gmail.com">shreejatamukherjee2006@gmail.com</a>
+      <button class="copy" type="button" data-copy="shreejatamukherjee2006@gmail.com">Copy email</button>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/shreejata-mukherjee-5060a8331" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/shreejatamukherjee2006-ux" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-ghost" href="resume.pdf">Resume ↓</a>
+    </div>
+    <div class="foot">
+      <span>© 2026 Shreejata Mukherjee</span>
+      <span>Chennai, India</span>
+    </div>
+    <div class="wordmark" aria-hidden="true">Shreejata</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

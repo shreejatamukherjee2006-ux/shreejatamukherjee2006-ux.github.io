@@ -1,383 +1,228 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shreejata — UX & Product Portfolio</title>
+<title>Shreejata Mukherjee — Product, Research & Operations</title>
+<meta name="description" content="Shreejata Mukherjee: computer science student and founder of Koemere. Open to internships in product, UX research and operations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#0d1015; --ink:#eef0f3; --muted:#b4bac4; --panel:#13171e;
-  --display:'Bricolage Grotesque',system-ui,sans-serif;
-  --serif:'Instrument Serif',Georgia,serif;
-  --body:'DM Sans',system-ui,sans-serif;
-}
-*{box-sizing:border-box;margin:0}
-html,body{height:100%;overflow:hidden}
-body{background:radial-gradient(120% 80% at 50% 115%,#1c2331 0%,var(--bg) 62%);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
-button{font:inherit}
-
-/* backdrop word */
-.word{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);font-family:var(--display);font-weight:800;font-size:clamp(84px,19vw,300px);letter-spacing:-.045em;color:rgba(255,255,255,.035);white-space:nowrap;pointer-events:none;user-select:none}
-
-/* header */
-.top{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:16px 28px;z-index:50}
-.me{display:flex;align-items:center;gap:12px}
-.mark{width:34px;height:34px;border-radius:9px;background:#f2c14e;color:#15120a;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:18px}
-.me strong{display:block;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:-.01em}
-.me small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
-.skip{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:8px 14px;font-size:13px;cursor:pointer}
-.skip:hover{border-color:rgba(255,255,255,.45)}
-.skip:focus-visible,.putback:focus-visible,.cta:focus-visible,.closeall:focus-visible{outline:3px solid #fff;outline-offset:2px}
-
-/* rail + crane */
-.rail{position:fixed;left:0;right:0;height:10px;margin-top:-5px;background:linear-gradient(#3b4351,#222831);border-top:1px solid #4d5666;box-shadow:0 6px 14px rgba(0,0,0,.45);z-index:35}
-.rail::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.4) 46px 48px)}
-.crane{position:fixed;left:0;width:0;z-index:45;pointer-events:none;transition:transform 600ms cubic-bezier(.6,0,.3,1)}
-.trolley{position:absolute;left:-24px;top:-10px;width:48px;height:20px;background:#f2c14e;border-radius:4px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)}
-.trolley::before,.trolley::after{content:"";position:absolute;top:-5px;width:9px;height:9px;border-radius:50%;background:#2b313b;border:2px solid #f2c14e}
-.trolley::before{left:6px}.trolley::after{right:6px}
-.cable{position:absolute;left:-1px;top:10px;width:2px;background:#9aa3b1;transition:height 500ms cubic-bezier(.6,0,.3,1)}
-.claw{position:absolute;left:-24px;width:48px;height:36px;overflow:visible;transition:top 500ms cubic-bezier(.6,0,.3,1)}
-.claw .f{transform-box:fill-box;transition:transform 220ms ease}
-.claw .fl{transform-origin:100% 0;transform:rotate(24deg)}
-.claw .fr{transform-origin:0 0;transform:rotate(-24deg)}
-.claw.grab .fl,.claw.grab .fr{transform:rotate(0)}
-
-/* hint + depot */
-.hint{position:fixed;left:28px;display:inline-flex;align-items:center;gap:10px;font:600 11px/1 var(--body);letter-spacing:.18em;color:var(--muted);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:9px 14px;z-index:15;transition:opacity .3s}
-.hint i{width:7px;height:7px;border-radius:50%;background:#f2c14e;animation:blink 1.4s infinite}
-@keyframes blink{50%{opacity:.25}}
-body.busy .hint{opacity:0}
-.depot{position:fixed;left:0;right:0;border-top:2px dashed rgba(255,255,255,.14);display:flex;justify-content:space-between;padding:12px 28px;font:600 11px/1 var(--body);letter-spacing:.2em;color:rgba(255,255,255,.34);text-transform:uppercase;z-index:5}
-
-/* containers */
-.box{position:fixed;z-index:10;transition-property:left,top,width,height,transform;transition-timing-function:cubic-bezier(.6,0,.3,1);transition-duration:800ms}
-.box.lifted{z-index:30}
-.box::before,.box::after{content:"";position:absolute;left:-3px;right:-3px;height:6px;background:#1b2028;border-radius:2px;z-index:3;pointer-events:none;transition:opacity .3s}
-.box::before{top:-4px}.box::after{bottom:-4px}
-.box.open::before,.box.open::after{opacity:0}
-.front{all:unset;position:absolute;inset:0;display:block;cursor:pointer;perspective:1800px;border-radius:3px;box-shadow:0 10px 18px rgba(0,0,0,.45);z-index:2}
-.box.open .front{pointer-events:none;box-shadow:none}
-.front:focus-visible{outline:3px solid #fff;outline-offset:5px}
-.front:hover .door{filter:brightness(1.08)}
-.door{position:absolute;top:0;bottom:0;width:50%;background-color:var(--c);
-  background-image:repeating-linear-gradient(90deg,transparent 0 8px,rgba(0,0,0,.14) 8px 10px,rgba(255,255,255,.09) 10px 11px);
-  border:2px solid rgba(0,0,0,.3);transition:transform 600ms cubic-bezier(.5,0,.2,1),filter .2s;overflow:hidden}
-.door.l{left:0;transform-origin:0 50%;border-right-width:1px}
-.door.r{right:0;transform-origin:100% 50%;border-left-width:1px}
-.door::before,.door::after{content:"";position:absolute;top:9%;bottom:9%;width:3px;background:rgba(0,0,0,.28);border-radius:2px}
-.door.l::before{left:30%}.door.l::after{left:70%}
-.door.r::before{right:30%}.door.r::after{right:70%}
-.box.open .num,.box.open .name{opacity:0;transition:opacity .2s}
-.box.open .door.l{transform:rotateY(-104deg)}
-.box.open .door.r{transform:rotateY(104deg)}
-.num{position:absolute;left:10%;top:12%;font-family:var(--display);font-weight:800;font-size:calc(var(--w) * .17);line-height:1;color:rgba(0,0,0,.5);background:color-mix(in srgb,var(--c) 85%,#000 0%);padding:0 2px;z-index:1}
-.name{position:absolute;right:9%;bottom:12%;font:700 calc(var(--w) * .052)/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:rgba(0,0,0,.6);background:var(--c);padding:2px 3px;z-index:1;white-space:nowrap}
-
-/* interior */
-.interior{position:absolute;inset:0;background:var(--panel);border:2px solid var(--c);border-radius:6px;padding:clamp(20px,3.4vw,36px);overflow:auto;visibility:hidden}
-.box.lifted .interior{visibility:visible}
-.putback{position:absolute;top:14px;right:14px;background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:6px 12px;font-size:12px;cursor:pointer}
-.putback:hover{color:var(--ink);border-color:rgba(255,255,255,.4)}
-.kicker{font:600 12px/1 var(--body);letter-spacing:.16em;color:var(--c);text-transform:uppercase}
-h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,4.2vw,50px);line-height:1.02;letter-spacing:-.025em;margin:14px 0 14px;color:var(--ink)}
-h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--c);letter-spacing:0;padding-right:.04em}
-.content p{color:#cdd2da;font-size:16px;line-height:1.58;max-width:50ch}
-.list{list-style:none;padding:0;margin-top:6px}
-.list li{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
-.list li:last-child{border-bottom:1px solid rgba(255,255,255,.08)}
-.li-n{font:600 12px/1 var(--body);color:var(--c);letter-spacing:.1em;min-width:22px}
-.li-t{font-family:var(--display);font-weight:600;font-size:17px;color:var(--ink)}
-.li-d{color:var(--muted);font-size:15px}
-.tag{margin-left:auto;font:600 10.5px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);color:var(--c);border-radius:99px;padding:5px 9px;white-space:nowrap}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chip{padding:8px 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);color:var(--ink);font-size:14px}
-.cta{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:12px 20px;border-radius:99px;background:var(--c);color:#14110b;font-weight:600;font-size:15px;text-decoration:none}
-.cta:hover{filter:brightness(1.08)}
-.note{display:block;margin-top:12px;color:var(--muted);font-size:13px}
-
-/* dim backdrop */
-.dim{position:fixed;inset:0;background:rgba(7,9,13,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .45s;z-index:20}
-.dim.on{opacity:1;pointer-events:auto}
-
-/* read-it-all view */
-.all{position:fixed;inset:0;z-index:70;background:var(--bg);overflow:auto;display:none}
-.all.on{display:block}
-.all-inner{max-width:760px;margin:0 auto;padding:28px 24px 80px}
-.all-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
-.all-head strong{font-family:var(--display);font-size:18px}
-.closeall{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:8px 14px;font-size:13px;cursor:pointer}
-.all section{border-left:3px solid var(--c);padding:6px 0 6px 22px;margin-bottom:44px}
-
-.snap,.snap *{transition:none!important}
-
-@media (max-width:700px){
-  .top{padding:12px 14px}
-  .me small{display:none}
-  .skip{padding:7px 11px;font-size:12px}
-  .hint,.depot{display:none}
-  .content p{font-size:15px}
-  .list li{padding:10px 0}
-  .li-t{font-size:16px}.li-d{font-size:14px}
-  .putback{top:10px;right:10px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition:none!important;animation:none!important}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Inter:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="word" aria-hidden="true">PORTFOLIO</div>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
-  <div class="me">
-    <span class="mark" aria-hidden="true">S</span>
-    <div><strong>Shreejata</strong><small>CS student · UX &amp; product design</small></div>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html">Shreejata<span>.</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a class="link" href="#work">Work</a></li>
+        <li class="hide-sm"><a class="link" href="#approach">Approach</a></li>
+        <li><a class="link" href="#about">About</a></li>
+        <li><a class="link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </div>
-  <button class="skip" id="skip" type="button">Skip the crane, read it all</button>
 </header>
 
-<main id="stage">
-  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Shreejata's portfolio: pick a container to open it</h1>
-  <div class="rail" id="rail" aria-hidden="true"></div>
-  <div class="hint" id="hint" aria-hidden="true"><i></i>PICK A CONTAINER</div>
-  <div class="depot" id="depot" aria-hidden="true"><span>Shreejata's depot</span><span>7 containers · UX / product / CS</span></div>
-  <div id="pile"></div>
+<main id="main">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Product · Research · Operations</p>
+        <h1>I find out what people <span class="underline"><em>actually</em> need<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 60 4, 140 4, 200 10 S 280 16, 297 7"/></svg></span>, then organise the work to deliver it.</h1>
+        <p class="lede">I'm Shreejata Mukherjee, a computer science student at VIT Chennai and the founder of Koemere, an anonymous peer-support platform for young adults. I'm open to internships in <span class="hl">product, UX research and operations</span>.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="koemere.html">Read the Koemere case study <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <span class="blob b1" aria-hidden="true"></span>
+        <div class="badge-wrap" aria-hidden="true">
+          <svg class="badge" viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text><textPath href="#circ">OPEN TO INTERNSHIPS ✦ PRODUCT ✦ RESEARCH ✦ OPS ✦</textPath></text></svg>
+        </div>
+        <div class="stack reveal" role="group" aria-label="Koemere survey findings">
+          <div class="note n3" aria-hidden="true"><div class="peek"><span class="pn">165</span><span class="pt">people answered<br>my survey</span></div></div>
+          <div class="note n2" aria-hidden="true"><div class="peek"><span class="pn">76%</span><span class="pt">wanted full anonymity<br>with strangers</span></div></div>
+          <aside class="note n1">
+            <p class="note-label">Field note</p>
+            <div class="note-big">92%</div>
+            <p>of 165 people I surveyed had been through a hard period without talking to many people about it.</p>
+            <small>146 of the 165 respondents were aged 18–25.</small>
+          </aside>
+        </div>
+        <p class="scribble" aria-hidden="true"><svg viewBox="0 0 50 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 40 C 10 22, 24 10, 44 6"/><path d="M34 3 L 45 6 L 38 15"/></svg>from my Koemere survey</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <span>Product<b>✦</b>UX research<b>✦</b>Operations<b>✦</b>Survey design<b>✦</b>Founder<b>✦</b>Product scoping<b>✦</b>Website design<b>✦</b></span>
+    <span>Product<b>✦</b>UX research<b>✦</b>Operations<b>✦</b>Survey design<b>✦</b>Founder<b>✦</b>Product scoping<b>✦</b>Website design<b>✦</b></span>
+  </div></div>
+
+  <!-- Work -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num">01</span>
+        <h2>Selected work</h2>
+      </div>
+
+      <a class="work-feature reveal" href="koemere.html">
+        <div class="wf-text">
+          <p class="wf-meta">Founder · May 2026 – present · Pre-launch</p>
+          <h3>Koemere</h3>
+          <p>Designing anonymous peer support for young adults, and changing the product when the research pointed somewhere else. The original concept is live at koemere.com.</p>
+          <div class="chips">
+            <span class="chip">Survey research (n=165)</span>
+            <span class="chip">Product strategy</span>
+            <span class="chip">Website &amp; content</span>
+          </div>
+          <span class="wf-link">Read the case study <span class="arrow" aria-hidden="true">→</span></span>
+        </div>
+        <div class="wf-visual" aria-hidden="true">
+          <div class="stat-row">
+            <div class="num">92%</div>
+            <div class="lbl">had been through a hard period without talking to many people</div>
+            <div class="bar"><i style="--v:92%"></i></div>
+          </div>
+          <div class="stat-row">
+            <div class="num">76%</div>
+            <div class="lbl">wanted to be fully anonymous with strangers</div>
+            <div class="bar"><i style="--v:76%"></i></div>
+          </div>
+        </div>
+      </a>
+
+
+      <div class="journey reveal">
+        <p class="scribble">how Koemere took shape →</p>
+        <ol>
+          <li><b>A question</b><span>How do young adults look for support?</span></li>
+          <li><b>165 responses</b><span>A survey on stress, loneliness and support habits</span></li>
+          <li><b>An insight</b><span>People preferred 1:1, and 76% wanted anonymity</span></li>
+          <li><b>A pivot</b><span>From group pods to anonymous 1:1 matching</span></li>
+          <li><b>Safety first</b><span>Four product principles before features</span></li>
+          <li class="now"><b>Now</b><span>Rebuilding: how to build it, and how it becomes a business</span></li>
+        </ol>
+      </div>
+      <div class="work-grid">
+        <article class="card c-lilac reveal">
+          <p class="wf-meta">Course project, built solo · Mar – Jun 2026 · Deployed Dec 2026</p>
+          <h3>HabitFlow+</h3>
+          <p>A full-stack habit tracker with 17 features, including streaks, XP, reminders and analytics. Its AI coach, built on the Anthropic API, answers using each person's own habit data and generates meal plans.</p>
+          <p>After deploying it, I audited my own product against usability heuristics, replaced invented statistics on the landing page, and wrote up what I found.</p>
+          <div class="chips">
+            <span class="chip">Node.js &amp; Express</span>
+            <span class="chip">MongoDB</span>
+            <span class="chip">Anthropic API</span>
+            <span class="chip">Heuristic audit</span>
+          </div>
+          <div class="card-links"><a class="wf-link" href="habitflow.html">Read the case study <span class="arrow" aria-hidden="true">→</span></a><a class="ext" href="https://shreejatamukherjee2006-ux.github.io/website/" target="_blank" rel="noopener">Live app ↗</a></div>
+        </article>
+
+        <article class="card c-clay reveal">
+          <p class="wf-meta">Operations &amp; people</p>
+          <h3>Making things run</h3>
+          <ul class="roles">
+            <li><strong>HR Intern · Turfingo</strong><span>Aug 2026. Scheduled hiring meetings and coordinated candidates through recruitment.</span></li>
+            <li><strong>Operations Lead · Bengali Club, VIT Chennai</strong><span>Lead the club's operations and organise its events.</span></li>
+            <li><strong>Registration Committee · TechnoVIT</strong><span>Handled registration operations for VIT Chennai's tech fest.</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section class="section" id="approach">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num">02</span>
+        <h2>How I work</h2>
+        <p>Three habits that connect my product, research and operations work.</p>
+      </div>
+      <div class="principles">
+        <div class="principle reveal">
+          <div class="k">i.</div>
+          <h3>Ask before building</h3>
+          <p>Koemere started with a 165-person survey, not a feature list. I want evidence about what people need before I decide what to make.</p>
+        </div>
+        <div class="principle reveal">
+          <div class="k">ii.</div>
+          <h3>Change course on evidence</h3>
+          <p>When feedback showed my first idea overlapped with platforms like Reddit, I rebuilt the concept instead of defending it.</p>
+        </div>
+        <div class="principle reveal">
+          <div class="k">iii.</div>
+          <h3>Make it actually happen</h3>
+          <p>Hiring schedules, fest registrations, club events: I like the organising work that turns a plan into something real.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num">03</span>
+        <h2>About</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I came to product through computer science. I'm drawn to how people behave, how information gets organised, and <em>why</em> a product should exist at all, not just how it looks.</p>
+          <p>Right now that means building Koemere with a technical partner, studying for my B.Tech, and looking for an internship where I can learn from people who do this well.</p>
+          <dl class="facts">
+            <div><dt>Studying</dt><dd>B.Tech CSE, VIT Chennai</dd></div>
+            <div><dt>Graduating</dt><dd>2028</dd></div>
+            <div><dt>Based in</dt><dd>Chennai, India</dd></div>
+          </dl>
+        </div>
+        <div class="skills reveal">
+          <div>
+            <h3>Research &amp; product</h3>
+            <div class="chips"><span class="chip">Survey design &amp; analysis</span><span class="chip">Competitor research</span><span class="chip">Product scoping</span><span class="chip">Product principles</span></div>
+          </div>
+          <div>
+            <h3>Design &amp; build</h3>
+            <div class="chips"><span class="chip">Figma (basic)</span><span class="chip">Website design</span><span class="chip">Video editing</span><span class="chip">HTML, CSS, JavaScript</span><span class="chip">MongoDB</span><span class="chip">Anthropic API</span></div>
+          </div>
+          <div>
+            <h3>Operations</h3>
+            <div class="chips"><span class="chip">Recruitment coordination</span><span class="chip">Event operations</span><span class="chip">Google Sheets &amp; Forms</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<div class="dim" id="dim" aria-hidden="true"></div>
-
-<div class="crane" id="crane" aria-hidden="true">
-  <div class="trolley"></div>
-  <div class="cable" id="cable"></div>
-  <svg class="claw" id="claw" viewBox="0 0 48 36">
-    <rect x="15" y="0" width="18" height="10" rx="2" fill="#f2c14e"/>
-    <g class="f fl"><path d="M20 9 L11 23 L18 34" fill="none" stroke="#cfd5de" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
-    <g class="f fr"><path d="M28 9 L37 23 L30 34" fill="none" stroke="#cfd5de" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
-  </svg>
-</div>
-
-<div class="all" id="all" role="dialog" aria-modal="true" aria-label="Everything in the pile">
-  <div class="all-inner">
-    <div class="all-head"><strong>Everything in the pile</strong><button class="closeall" id="closeall" type="button">Back to the crane</button></div>
-    <div id="allList"></div>
-  </div>
-</div>
-
-<noscript><p style="position:fixed;bottom:20px;left:20px;color:#ccc">This portfolio needs JavaScript. Reach me at shreejata074@gmail.com.</p></noscript>
-
-<script>
-const EMAIL = 'shreejata074@gmail.com';
-const DATA = [
-  { n:'01', name:'Hello', c:'#f2c14e',
-    h:"Hi, I'm <em>Shreejata</em>.",
-    body:`<p>A computer science student moving into UX and product design. I like figuring out why people get stuck, then building the fix. Every container in this pile holds a piece of how I work.</p>` },
-  { n:'02', name:'Selected work', lbl:'Work', c:'#ff6b4a',
-    h:'The <em>work</em>.',
-    body:`<ul class="list">
-      <li><span class="li-t">This portfolio</span><span class="li-d">· a crane that picks my work out of a pile, designed and coded by me</span><span class="tag">Live</span></li>
-      <li><span class="li-t">UX audit</span><span class="li-d">· heuristic review and redesign of a real app</span><span class="tag">In progress</span></li>
-      <li><span class="li-t">Concept product</span><span class="li-d">· from research to a tested prototype</span><span class="tag">In progress</span></li>
-    </ul>` },
-  { n:'03', name:'About me', lbl:'About', c:'#3ec4a8',
-    h:'A little about <em>me</em>.',
-    body:`<p>I came to design through code, so I think about how things work as much as how they feel. I'm drawn to human behaviour, to organising messy information, and to the business side of products: why something should exist, not just how it looks.</p>` },
-  { n:'04', name:'Process', c:'#6b9bff',
-    h:'How I <em>think</em>.',
-    body:`<ul class="list">
-      <li><span class="li-n">01</span><span class="li-t">Understand</span><span class="li-d">· who is stuck, where, and why</span></li>
-      <li><span class="li-n">02</span><span class="li-t">Frame</span><span class="li-d">· the problem, the constraints, what success means</span></li>
-      <li><span class="li-n">03</span><span class="li-t">Design &amp; build</span><span class="li-d">· prototype it, test it, improve it</span></li>
-    </ul>` },
-  { n:'05', name:'Toolkit', c:'#c8dc5a',
-    h:"What's in the <em>box</em>.",
-    body:`<div class="chips"><span class="chip">Figma</span><span class="chip">HTML &amp; CSS</span><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">Git</span><span class="chip">Claude</span></div>` },
-  { n:'06', name:'What I do', c:'#b48cff',
-    h:'What I <em>do</em>.',
-    body:`<div class="chips"><span class="chip">UX research</span><span class="chip">UX audits</span><span class="chip">UI design</span><span class="chip">Prototyping</span><span class="chip">Product thinking</span></div>` },
-  { n:'07', name:'Say hello', c:'#ff7fb3',
-    h:'Open to <em>internships</em>.',
-    body:`<p>Hiring for a UX, product design or UX research internship? Or have feedback on this pile? I'd love to hear from you.</p>
-      <a class="cta" href="mailto:${EMAIL}">${EMAIL} ↗</a>` },
-];
-
-const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const D = ms => reduce.matches ? 0 : ms;
-const wait = ms => new Promise(r => setTimeout(r, ms));
-const $ = id => document.getElementById(id);
-
-const pile = $('pile'), crane = $('crane'), cable = $('cable'), claw = $('claw'), dim = $('dim');
-const REST = 26, CLAW_REACH = 28;
-const ROT = [-3, 2.2, -1.4, 3, -2.4, 1.2, -1.8];
-let L, openIdx = -1, lifted = false, busy = false;
-const cs = { x: 0, len: REST };
-
-/* build containers */
-const boxes = DATA.map((d, i) => {
-  const box = document.createElement('div');
-  box.className = 'box';
-  box.style.setProperty('--c', d.c);
-  box.innerHTML = `
-    <div class="interior" role="dialog" aria-modal="true" aria-labelledby="h-${i}" inert>
-      <button class="putback" type="button" aria-label="Put this container back in the pile">Put it back ✕</button>
-      <div class="content"><p class="kicker">${d.n} / ${d.name}</p><h2 id="h-${i}">${d.h}</h2>${d.body}</div>
+<!-- Contact -->
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="reveal">Let's <em>talk</em>.</h2>
+    <p class="reveal">I'm looking for internships in product, UX research and operations. If you're hiring, or just want to compare notes, I'd love to hear from you.</p>
+    <div class="contact-links reveal">
+      <a class="btn btn-primary" href="mailto:shreejatamukherjee2006@gmail.com">shreejatamukherjee2006@gmail.com</a>
+      <button class="copy" type="button" data-copy="shreejatamukherjee2006@gmail.com">Copy email</button>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/shreejata-mukherjee-5060a8331" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/shreejatamukherjee2006-ux" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-ghost" href="resume.pdf">Resume ↓</a>
     </div>
-    <button class="front" type="button" aria-label="Open container ${d.n}: ${d.name}">
-      <span class="door l"><span class="num">${d.n}</span></span>
-      <span class="door r"><span class="name">${d.lbl || d.name}</span></span>
-    </button>`;
-  box.querySelector('.front').addEventListener('click', () => openBox(i));
-  box.querySelector('.putback').addEventListener('click', () => closeBox(true));
-  pile.appendChild(box);
-  return box;
-});
+    <div class="foot">
+      <span>© 2026 Shreejata Mukherjee</span>
+      <span>Chennai, India</span>
+    </div>
+    <div class="wordmark" aria-hidden="true">Shreejata</div>
+  </div>
+</footer>
 
-/* read-it-all list */
-$('allList').innerHTML = DATA.map(d =>
-  `<section style="--c:${d.c}"><p class="kicker">${d.n} / ${d.name}</p><h2>${d.h}</h2><div class="content">${d.body}</div></section>`).join('');
-
-/* geometry */
-function compute() {
-  const vw = innerWidth, vh = innerHeight, phone = vw <= 700;
-  const railY = phone ? 66 : 86;
-  const w = phone ? Math.min(150, (vw - 36) / 2.25) : Math.max(130, Math.min(200, vw * .13));
-  const h = w * .5;
-  const gap = phone ? 3 : 10, gapY = phone ? -2 : 4;
-  const groundY = vh - (phone ? 22 : 74);
-  const rows = phone ? [1, 2, 2, 2] : [1, 3, 3];          // top row first
-  const shift = phone ? [0, w * .12, -w * .1, 0] : [w * .05, w * .22, 0];
-  const slots = [];
-  rows.forEach((n, r) => {
-    const fromBottom = rows.length - 1 - r;
-    const y = groundY - (fromBottom + 1) * (h + gapY);
-    const rowW = n * w + (n - 1) * gap;
-    const x0 = vw / 2 - rowW / 2 + shift[r];
-    for (let k = 0; k < n; k++) slots.push({ x: x0 + k * (w + gap), y, w, h });
-  });
-  slots.forEach((s, i) => s.rot = ROT[i] * (phone ? .7 : 1));
-  const lw = phone ? vw - 24 : Math.min(660, vw - 80);
-  const lh = phone ? Math.min(vh - railY - 90, 500) : Math.min(430, vh - railY - 150);
-  const ly = phone ? railY + 62 : railY + 74;
-  return { vw, vh, phone, railY, groundY, slots, lifted: { x: (vw - lw) / 2, y: ly, w: lw, h: lh, rot: 0 } };
-}
-
-function place(i) {
-  const r = (i === openIdx && lifted) ? L.lifted : L.slots[i];
-  const b = boxes[i];
-  b.style.left = r.x + 'px'; b.style.top = r.y + 'px';
-  b.style.width = r.w + 'px'; b.style.height = r.h + 'px';
-  b.style.transform = `rotate(${r.rot}deg)`;
-  b.style.setProperty('--w', r.w + 'px');
-}
-function lenFor(top) { return Math.max(REST, top - CLAW_REACH - (L.railY + 10)); }
-function applyCrane() {
-  crane.style.top = L.railY + 'px';
-  crane.style.transform = `translateX(${cs.x}px)`;
-  cable.style.height = cs.len + 'px';
-  claw.style.top = (10 + cs.len) + 'px';
-}
-function dur(ms, ...els) { els.forEach(e => e.style.transitionDuration = ms + 'ms'); }
-
-function layoutStatic() {
-  $('rail').style.top = L.railY + 'px';
-  $('hint').style.top = (L.railY + 30) + 'px';
-  $('depot').style.top = L.groundY + 'px';
-}
-
-function relayout(first) {
-  document.body.classList.add('snap');
-  L = compute();
-  layoutStatic();
-  boxes.forEach((_, i) => place(i));
-  if (openIdx >= 0) {
-    const r = lifted ? L.lifted : L.slots[openIdx];
-    cs.x = r.x + r.w / 2; cs.len = lenFor(r.y);
-  } else if (first || cs.x > L.vw) { cs.x = L.vw / 2; cs.len = REST; }
-  applyCrane();
-  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('snap')));
-}
-
-/* sequences */
-async function openBox(i) {
-  if (busy || openIdx === i) return;
-  if (openIdx >= 0) await closeBox(false);
-  busy = true; openIdx = i; lifted = false;
-  document.body.classList.add('busy');
-  const box = boxes[i], s = L.slots[i];
-  const front = box.querySelector('.front'), interior = box.querySelector('.interior');
-
-  dur(D(650), crane); cs.x = s.x + s.w / 2; applyCrane(); await wait(D(650));
-  dur(D(550), cable, claw); cs.len = lenFor(s.y); applyCrane(); await wait(D(550));
-  claw.classList.add('grab'); await wait(D(240));
-
-  lifted = true;
-  dim.classList.add('on');
-  box.classList.add('lifted');
-  boxes.forEach((b, j) => { if (j !== i) b.inert = true; });
-  $('skip').inert = true;
-  dur(D(850), box, crane, cable, claw);
-  place(i);
-  cs.x = L.lifted.x + L.lifted.w / 2; cs.len = lenFor(L.lifted.y); applyCrane();
-  await wait(D(850));
-
-  box.classList.add('open');
-  front.tabIndex = -1; front.setAttribute('aria-hidden', 'true');
-  interior.inert = false;
-  await wait(D(450));
-  interior.querySelector('.putback').focus({ preventScroll: true });
-  busy = false;
-}
-
-async function closeBox(refocus) {
-  if (openIdx < 0 || busy) return;
-  busy = true;
-  const i = openIdx, box = boxes[i], s = L.slots[i];
-  const front = box.querySelector('.front'), interior = box.querySelector('.interior');
-  interior.inert = true;
-  box.classList.remove('open');
-  await wait(D(520));
-
-  lifted = false;
-  dim.classList.remove('on');
-  dur(D(800), box, crane, cable, claw);
-  place(i);
-  cs.x = s.x + s.w / 2; cs.len = lenFor(s.y); applyCrane();
-  await wait(D(800));
-
-  box.classList.remove('lifted');
-  claw.classList.remove('grab'); await wait(D(200));
-  dur(D(500), cable, claw); cs.len = REST; applyCrane();
-
-  boxes.forEach(b => b.inert = false);
-  $('skip').inert = false;
-  front.tabIndex = 0; front.removeAttribute('aria-hidden');
-  openIdx = -1;
-  document.body.classList.remove('busy');
-  if (refocus) front.focus({ preventScroll: true });
-  busy = false;
-}
-
-/* read-it-all view */
-function showAll(on) {
-  $('all').classList.toggle('on', on);
-  $('stage').inert = on; $('skip').inert = on;
-  if (on) $('closeall').focus(); else $('skip').focus();
-}
-$('skip').addEventListener('click', () => showAll(true));
-$('closeall').addEventListener('click', () => showAll(false));
-
-dim.addEventListener('click', () => closeBox(true));
-addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  if ($('all').classList.contains('on')) showAll(false);
-  else closeBox(true);
-});
-let rt; addEventListener('resize', () => { cancelAnimationFrame(rt); rt = requestAnimationFrame(() => relayout(false)); });
-
-relayout(true);
-</script>
+<script src="script.js"></script>
 </body>
 </html>
