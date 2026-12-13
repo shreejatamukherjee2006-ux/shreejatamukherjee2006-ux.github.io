@@ -3,223 +3,246 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shreejata Mukherjee — Product, Research & Operations</title>
+<title>Shreejata Mukherjee | Product, UX research &amp; operations</title>
 <meta name="description" content="Shreejata Mukherjee: computer science student and founder of Koemere. Open to internships in product, UX research and operations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Inter:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Caveat:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<!-- Reusable hand-drawn star -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5c.6 4.6 2.3 7.6 9.5 9.5-7.2 1.9-8.9 4.9-9.5 9.5-.6-4.6-2.3-7.6-9.5-9.5 7.2-1.9 8.9-4.9 9.5-9.5Z"/></symbol>
+</svg>
+
 <header class="nav" id="nav">
-  <div class="wrap">
-    <a class="logo" href="index.html">Shreejata<span>.</span></a>
+  <div class="wrap nav-row">
+    <a class="logo" href="index.html">Shreejata M.</a>
     <nav aria-label="Main">
       <ul>
-        <li><a class="link" href="#work">Work</a></li>
-        <li class="hide-sm"><a class="link" href="#approach">Approach</a></li>
-        <li><a class="link" href="#about">About</a></li>
-        <li><a class="link" href="#contact">Contact</a></li>
+        <li><a href="#work">Work</a></li>
+        <li class="hide-sm"><a href="#about">About</a></li>
+        <li class="hide-sm"><a href="#process">Process</a></li>
+        <li><a href="#contact" class="nav-cta">Say hello</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <!-- Hero -->
+
+  <!-- ============ HERO ============ -->
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Product · Research · Operations</p>
-        <h1>I find out what people <span class="underline"><em>actually</em> need<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 60 4, 140 4, 200 10 S 280 16, 297 7"/></svg></span>, then organise the work to deliver it.</h1>
-        <p class="lede">I'm Shreejata Mukherjee, a computer science student at VIT Chennai and the founder of Koemere, an anonymous peer-support platform for young adults. I'm open to internships in <span class="hl">product, UX research and operations</span>.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="koemere.html">Read the Koemere case study <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    <div class="wrap">
+      <p class="hello hand" aria-hidden="true">hi, I'm
+        <svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6c14 2 30 10 40 26"/><path d="M34 30l10 3 2-11"/></svg>
+      </p>
+      <h1 class="name">
+        <span class="line l1">Shreejata</span>
+        <span class="line l2">Mukherjee</span>
+      </h1>
+
+      <div class="hero-foot">
+        <div class="hero-copy">
+          <p class="role">Product, UX research &amp; operations</p>
+          <p class="intro">I find out what people actually need, then organise the work to deliver it. I'm a computer science student at VIT Chennai and the founder of Koemere, an anonymous peer-support platform for young adults.</p>
+          <div class="ctas">
+            <a class="btn btn-ink" href="#work">See my work</a>
+            <a class="btn btn-line" href="resume.pdf">Download resume</a>
+          </div>
         </div>
+
+        <aside class="status-card" aria-label="What I'm up to">
+          <span class="tape" aria-hidden="true"></span>
+          <p class="status-head hand">right now</p>
+          <ul class="hand">
+            <li>rebuilding Koemere around 1:1 support</li>
+            <li>studying for my B.Tech (2028)</li>
+            <li><mark>open to internships!</mark></li>
+          </ul>
+          <svg class="star s-a" aria-hidden="true"><use href="#star"/></svg>
+        </aside>
       </div>
-      <div class="hero-art">
-        <span class="blob b1" aria-hidden="true"></span>
-        <div class="badge-wrap" aria-hidden="true">
-          <svg class="badge" viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text><textPath href="#circ">OPEN TO INTERNSHIPS ✦ PRODUCT ✦ RESEARCH ✦ OPS ✦</textPath></text></svg>
+    </div>
+    <svg class="star s-hero1" aria-hidden="true"><use href="#star"/></svg>
+    <svg class="star s-hero2" aria-hidden="true"><use href="#star"/></svg>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section about" id="about">
+    <div class="wrap about-grid">
+      <figure class="portrait">
+        <span class="tape t-l" aria-hidden="true"></span>
+        <span class="tape t-r" aria-hidden="true"></span>
+        <!-- Replace this placeholder with: <img src="images/portrait.jpg" alt="Shreejata smiling, outdoors in Chennai"> -->
+        <div class="portrait-ph" role="img" aria-label="Portrait placeholder">
+          <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="60" cy="46" r="20"/><path d="M22 108c4-22 20-34 38-34s34 12 38 34"/></svg>
+          <span class="hand">your photo here</span>
         </div>
-        <div class="stack reveal" role="group" aria-label="Koemere survey findings">
-          <div class="note n3" aria-hidden="true"><div class="peek"><span class="pn">165</span><span class="pt">people answered<br>my survey</span></div></div>
-          <div class="note n2" aria-hidden="true"><div class="peek"><span class="pn">76%</span><span class="pt">wanted full anonymity<br>with strangers</span></div></div>
-          <aside class="note n1">
-            <p class="note-label">Field note</p>
-            <div class="note-big">92%</div>
-            <p>of 165 people I surveyed had been through a hard period without talking to many people about it.</p>
-            <small>146 of the 165 respondents were aged 18–25.</small>
-          </aside>
-        </div>
-        <p class="scribble" aria-hidden="true"><svg viewBox="0 0 50 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 40 C 10 22, 24 10, 44 6"/><path d="M34 3 L 45 6 L 38 15"/></svg>from my Koemere survey</p>
+        <figcaption class="hand">Chennai, 2026</figcaption>
+      </figure>
+
+      <div class="about-text">
+        <h2 class="h-display">About me</h2>
+        <p class="big">I came to product through computer science. I'm drawn to how people behave, how information gets organised, and <em>why</em> a product should exist at all, not just how it looks.</p>
+        <p>Right now that means building Koemere with a technical partner, studying for my B.Tech, and looking for an internship where I can learn from people who do this well. Outside of that, I run operations for the Bengali Club at VIT Chennai.</p>
+
+        <dl class="facts">
+          <div><dt>Studying</dt><dd>B.Tech CSE, VIT Chennai</dd></div>
+          <div><dt>Graduating</dt><dd>2028</dd></div>
+          <div><dt>Based in</dt><dd>Chennai, India</dd></div>
+          <div><dt>Tools I use</dt><dd>Figma, Google Forms &amp; Sheets, HTML/CSS/JS</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true"><div class="marquee-track">
-    <span>Product<b>✦</b>UX research<b>✦</b>Operations<b>✦</b>Survey design<b>✦</b>Founder<b>✦</b>Product scoping<b>✦</b>Website design<b>✦</b></span>
-    <span>Product<b>✦</b>UX research<b>✦</b>Operations<b>✦</b>Survey design<b>✦</b>Founder<b>✦</b>Product scoping<b>✦</b>Website design<b>✦</b></span>
-  </div></div>
-
-  <!-- Work -->
-  <section class="section" id="work">
+  <!-- ============ WORK ============ -->
+  <section class="section work" id="work">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="section-num">01</span>
-        <h2>Selected work</h2>
+      <div class="head-row">
+        <h2 class="h-display">Selected work</h2>
+        <p class="head-note">Two case studies and the operations work that runs alongside them.</p>
       </div>
 
-      <a class="work-feature reveal" href="koemere.html">
-        <div class="wf-text">
-          <p class="wf-meta">Founder · May 2026 – present · Pre-launch</p>
-          <h3>Koemere</h3>
-          <p>Designing anonymous peer support for young adults, and changing the product when the research pointed somewhere else. The original concept is live at koemere.com.</p>
-          <div class="chips">
-            <span class="chip">Survey research (n=165)</span>
-            <span class="chip">Product strategy</span>
-            <span class="chip">Website &amp; content</span>
-          </div>
-          <span class="wf-link">Read the case study <span class="arrow" aria-hidden="true">→</span></span>
-        </div>
-        <div class="wf-visual" aria-hidden="true">
-          <div class="stat-row">
-            <div class="num">92%</div>
-            <div class="lbl">had been through a hard period without talking to many people</div>
-            <div class="bar"><i style="--v:92%"></i></div>
-          </div>
-          <div class="stat-row">
-            <div class="num">76%</div>
-            <div class="lbl">wanted to be fully anonymous with strangers</div>
-            <div class="bar"><i style="--v:76%"></i></div>
-          </div>
-        </div>
-      </a>
-
-
-      <div class="journey reveal">
-        <p class="scribble">how Koemere took shape →</p>
-        <ol>
-          <li><b>A question</b><span>How do young adults look for support?</span></li>
-          <li><b>165 responses</b><span>A survey on stress, loneliness and support habits</span></li>
-          <li><b>An insight</b><span>People preferred 1:1, and 76% wanted anonymity</span></li>
-          <li><b>A pivot</b><span>From group pods to anonymous 1:1 matching</span></li>
-          <li><b>Safety first</b><span>Four product principles before features</span></li>
-          <li class="now"><b>Now</b><span>Rebuilding: how to build it, and how it becomes a business</span></li>
-        </ol>
-      </div>
       <div class="work-grid">
-        <article class="card c-lilac reveal">
-          <p class="wf-meta">Course project, built solo · Mar – Jun 2026 · Deployed Dec 2026</p>
-          <h3>HabitFlow+</h3>
-          <p>A full-stack habit tracker with 17 features, including streaks, XP, reminders and analytics. Its AI coach, built on the Anthropic API, answers using each person's own habit data and generates meal plans.</p>
-          <p>After deploying it, I audited my own product against usability heuristics, replaced invented statistics on the landing page, and wrote up what I found.</p>
-          <div class="chips">
-            <span class="chip">Node.js &amp; Express</span>
-            <span class="chip">MongoDB</span>
-            <span class="chip">Anthropic API</span>
-            <span class="chip">Heuristic audit</span>
+        <a class="project p-koemere" href="koemere.html">
+          <div class="thumb">
+            <span class="tape" aria-hidden="true"></span>
+            <img src="images/v1-home.jpg" alt="The first Koemere homepage" loading="lazy" width="1600" height="734">
           </div>
-          <div class="card-links"><a class="wf-link" href="habitflow.html">Read the case study <span class="arrow" aria-hidden="true">→</span></a><a class="ext" href="https://shreejatamukherjee2006-ux.github.io/website/" target="_blank" rel="noopener">Live app ↗</a></div>
-        </article>
+          <div class="project-body">
+            <span class="tag">Product research</span>
+            <h3>Koemere</h3>
+            <p>Designing anonymous peer support for young adults, and changing the product when 165 survey responses pointed somewhere else.</p>
+            <span class="read">Read the case study</span>
+          </div>
+          <p class="annot hand" aria-hidden="true">my own startup!</p>
+        </a>
 
-        <article class="card c-clay reveal">
-          <p class="wf-meta">Operations &amp; people</p>
+        <a class="project p-habit" href="habitflow.html">
+          <div class="thumb">
+            <span class="tape" aria-hidden="true"></span>
+            <img src="images/hf-dashboard.jpg" alt="The HabitFlow+ dashboard with streaks and XP" loading="lazy" width="1600" height="743">
+          </div>
+          <div class="project-body">
+            <span class="tag">Full-stack build &amp; UX audit</span>
+            <h3>HabitFlow+</h3>
+            <p>A habit tracker with an AI coach that answers from each person's own data. After launch I audited it against usability heuristics and fixed what I found.</p>
+            <span class="read">Read the case study</span>
+          </div>
+        </a>
+
+        <article class="project p-ops">
+          <span class="pin" aria-hidden="true"></span>
+          <span class="tag">Operations &amp; people</span>
           <h3>Making things run</h3>
           <ul class="roles">
-            <li><strong>HR Intern · Turfingo</strong><span>Aug 2026. Scheduled hiring meetings and coordinated candidates through recruitment.</span></li>
-            <li><strong>Operations Lead · Bengali Club, VIT Chennai</strong><span>Lead the club's operations and organise its events.</span></li>
-            <li><strong>Registration Committee · TechnoVIT</strong><span>Handled registration operations for VIT Chennai's tech fest.</span></li>
+            <li><strong>HR Intern, Turfingo</strong><span>Scheduled hiring meetings and kept candidates moving through recruitment. Aug 2026.</span></li>
+            <li><strong>Operations Lead, Bengali Club</strong><span>Run the club's operations and organise its events.</span></li>
+            <li><strong>Registration Committee, TechnoVIT</strong><span>Handled registrations for VIT Chennai's tech fest.</span></li>
           </ul>
         </article>
+
+        <!-- Placeholder slot: swap for your next project card when it's ready -->
+        <div class="project p-next">
+          <svg class="star" aria-hidden="true"><use href="#star"/></svg>
+          <p class="hand">next case study in progress</p>
+          <p class="small">Koemere's rebuild: how anonymous 1:1 matching works, and how it becomes a business.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Approach -->
-  <section class="section" id="approach">
+  <!-- ============ PROCESS ============ -->
+  <section class="section process" id="process">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="section-num">02</span>
-        <h2>How I work</h2>
-        <p>Three habits that connect my product, research and operations work.</p>
+      <div class="head-row">
+        <h2 class="h-display">How I work</h2>
+        <p class="head-note">The same three steps, whether it's a product, a survey or a fest registration desk.</p>
       </div>
-      <div class="principles">
-        <div class="principle reveal">
-          <div class="k">i.</div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-n">1</span>
           <h3>Ask before building</h3>
-          <p>Koemere started with a 165-person survey, not a feature list. I want evidence about what people need before I decide what to make.</p>
-        </div>
-        <div class="principle reveal">
-          <div class="k">ii.</div>
+          <p>Koemere started with a 165-person survey, not a feature list. I want evidence about what people need before deciding what to make.</p>
+        </li>
+        <li class="step">
+          <span class="step-n">2</span>
           <h3>Change course on evidence</h3>
-          <p>When feedback showed my first idea overlapped with platforms like Reddit, I rebuilt the concept instead of defending it.</p>
-        </div>
-        <div class="principle reveal">
-          <div class="k">iii.</div>
+          <p>When feedback showed my first idea overlapped with Reddit, I rebuilt the concept around anonymous 1:1 support instead of defending it.</p>
+        </li>
+        <li class="step">
+          <span class="step-n">3</span>
           <h3>Make it actually happen</h3>
-          <p>Hiring schedules, fest registrations, club events: I like the organising work that turns a plan into something real.</p>
-        </div>
+          <p>Hiring schedules, registrations, club events. I like the organising work that turns a plan into something real.</p>
+        </li>
+      </ol>
+      <svg class="path" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M20 40 C 180 0, 300 60, 500 30 S 820 0, 980 36"/></svg>
+
+      <div class="services">
+        <p class="hand services-label">things I can help with</p>
+        <ul>
+          <li>User surveys &amp; interviews</li>
+          <li>Competitor research</li>
+          <li>Product scoping &amp; principles</li>
+          <li>Website design &amp; content</li>
+          <li>Hiring &amp; event operations</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- About -->
-  <section class="section" id="about">
+  <!-- ============ HIGHLIGHTS ============ -->
+  <section class="section highlights" aria-labelledby="hl-title">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="section-num">03</span>
-        <h2>About</h2>
+      <h2 class="h-display" id="hl-title">A few highlights</h2>
+      <div class="stubs">
+        <div class="stub"><b>165</b><span>people answered my Koemere survey, mostly aged 18 to 25</span></div>
+        <div class="stub"><b>76%</b><span>of them wanted full anonymity, which reshaped the product</span></div>
+        <div class="stub"><b>17</b><span>features built solo and deployed in HabitFlow+</span></div>
+        <div class="stub"><b>3</b><span>operations roles across hiring, clubs and a tech fest</span></div>
       </div>
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p>I came to product through computer science. I'm drawn to how people behave, how information gets organised, and <em>why</em> a product should exist at all, not just how it looks.</p>
-          <p>Right now that means building Koemere with a technical partner, studying for my B.Tech, and looking for an internship where I can learn from people who do this well.</p>
-          <dl class="facts">
-            <div><dt>Studying</dt><dd>B.Tech CSE, VIT Chennai</dd></div>
-            <div><dt>Graduating</dt><dd>2028</dd></div>
-            <div><dt>Based in</dt><dd>Chennai, India</dd></div>
-          </dl>
-        </div>
-        <div class="skills reveal">
-          <div>
-            <h3>Research &amp; product</h3>
-            <div class="chips"><span class="chip">Survey design &amp; analysis</span><span class="chip">Competitor research</span><span class="chip">Product scoping</span><span class="chip">Product principles</span></div>
-          </div>
-          <div>
-            <h3>Design &amp; build</h3>
-            <div class="chips"><span class="chip">Figma (basic)</span><span class="chip">Website design</span><span class="chip">Video editing</span><span class="chip">HTML, CSS, JavaScript</span><span class="chip">MongoDB</span><span class="chip">Anthropic API</span></div>
-          </div>
-          <div>
-            <h3>Operations</h3>
-            <div class="chips"><span class="chip">Recruitment coordination</span><span class="chip">Event operations</span><span class="chip">Google Sheets &amp; Forms</span></div>
-          </div>
-        </div>
-      </div>
+
+      <!-- Testimonial slot: uncomment and add a real quote from a teammate, manager or professor.
+      <figure class="quote">
+        <span class="tape" aria-hidden="true"></span>
+        <blockquote>"Quote goes here, one or two sentences about working with you."</blockquote>
+        <figcaption>Name, role at organisation</figcaption>
+      </figure>
+      -->
     </div>
   </section>
 </main>
 
-<!-- Contact -->
+<!-- ============ CONTACT ============ -->
 <footer class="contact" id="contact">
-  <div class="wrap">
-    <h2 class="reveal">Let's <em>talk</em>.</h2>
-    <p class="reveal">I'm looking for internships in product, UX research and operations. If you're hiring, or just want to compare notes, I'd love to hear from you.</p>
-    <div class="contact-links reveal">
-      <a class="btn btn-primary" href="mailto:shreejatamukherjee2006@gmail.com">shreejatamukherjee2006@gmail.com</a>
+  <div class="wrap contact-grid">
+    <div>
+      <h2 class="contact-title">Let's talk.</h2>
+      <p class="contact-lede">I'm looking for internships in product, UX research and operations. If you're hiring, or just want to compare notes, I'd love to hear from you.</p>
+      <ul class="socials">
+        <li><a href="https://www.linkedin.com/in/shreejata-mukherjee-5060a8331" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/shreejatamukherjee2006-ux" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="resume.pdf">Resume (PDF)</a></li>
+      </ul>
+    </div>
+
+    <div class="postcard">
+      <div class="stamp" aria-hidden="true"><svg><use href="#star"/></svg></div>
+      <p class="hand pc-greet">write to me at</p>
+      <a class="pc-email" href="mailto:shreejatamukherjee2006@gmail.com">shreejatamukherjee2006<wbr>@gmail.com</a>
       <button class="copy" type="button" data-copy="shreejatamukherjee2006@gmail.com">Copy email</button>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/shreejata-mukherjee-5060a8331" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn btn-ghost" href="https://github.com/shreejatamukherjee2006-ux" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="btn btn-ghost" href="resume.pdf">Resume ↓</a>
+      <div class="pc-lines" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
-    <div class="foot">
-      <span>© 2026 Shreejata Mukherjee</span>
-      <span>Chennai, India</span>
-    </div>
-    <div class="wordmark" aria-hidden="true">Shreejata</div>
+  </div>
+  <div class="wrap foot">
+    <span>© 2026 Shreejata Mukherjee</span>
+    <span>Made in Chennai</span>
   </div>
 </footer>
 
