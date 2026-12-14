@@ -1,0 +1,26 @@
+/* =========================================================
+   Self-hosted fonts from /fonts (SIL Open Font License, see fonts/OFL.txt)
+   Shared by index.html, koemere.html and habitflow.html
+   ========================================================= */
+
+/* Display: dramatic high-contrast serif for large headings */
+@font-face{font-family:'Bodoni Moda';src:url("fonts/BodoniModa-VariableFont_opsz,wght.ttf") format("truetype");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Bodoni Moda';src:url("fonts/BodoniModa-Italic-VariableFont_opsz,wght.ttf") format("truetype");font-weight:400 900;font-style:italic;font-display:swap}
+
+/* Secondary: dreamy serif + italic for titles and lead text */
+@font-face{font-family:'Playfair Display';src:url("fonts/PlayfairDisplay-VariableFont_wght.ttf") format("truetype");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url("fonts/PlayfairDisplay-Italic-VariableFont_wght.ttf") format("truetype");font-weight:400 900;font-style:italic;font-display:swap}
+
+/* Body, navigation, buttons, labels */
+@font-face{font-family:'DM Sans';src:url("fonts/DMSans-VariableFont_opsz,wght.ttf") format("truetype");font-weight:100 1000;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Sans';src:url("fonts/DMSans-Italic-VariableFont_opsz,wght.ttf") format("truetype");font-weight:100 1000;font-style:italic;font-display:swap}
+
+/* Playful rounded notes, badges, small calls to action (single weight) */
+@font-face{font-family:'Coiny';src:url("fonts/Coiny-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+
+/* Bold accent words, featured stats, category labels (single weight) */
+@font-face{font-family:'Lilita One';src:url("fonts/LilitaOne-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+
+/* Tiny pixel detail only (section number circles) */
+@font-face{font-family:'Press Start 2P';src:url("fonts/PressStart2P-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+

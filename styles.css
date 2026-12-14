@@ -482,3 +482,47 @@ a:hover>.arrow{transform:translateX(4px)}
 @media (max-width:640px){.phones{grid-template-columns:1fr 1fr;gap:12px}.audit-top{flex-direction:column;gap:8px}}
 .url{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frame{min-width:0}
+
+
+/* =========================================================
+   Typography (matches home.css; self-hosted via fonts.css)
+   display: Bodoni Moda   ·  serif: Playfair Display, often italic
+   sans:    DM Sans       ·  hand:  Lilita One (small notes only)
+   ========================================================= */
+:root{
+  --display:'Bodoni Moda','Didot','Bodoni 72',Georgia,serif;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --hand:'Coiny','Arial Rounded MT Bold',system-ui,sans-serif;
+  --accent-font:'Lilita One','Arial Black',system-ui,sans-serif;
+  --pixel:'Press Start 2P',ui-monospace,monospace;
+  --burgundy:#7A1F2B;
+}
+body{font-size:17.5px}
+h1,h2,h3{font-weight:500;letter-spacing:-.01em}
+.logo{font:500 23px/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.cs-hero h1{font-family:var(--display);font-weight:500;font-size:clamp(38px,5.4vw,70px);line-height:1.04;letter-spacing:-.01em;max-width:18ch}
+.cs-hero h1 em{font-family:var(--serif);font-weight:400;font-size:.86em}
+.cs-main h2{font-weight:500;letter-spacing:-.005em}
+.cs-h3,.compare h3,.wf-text h3,.card h3,.principle h3{font-style:italic;font-weight:500}
+.pull{font-style:italic;font-weight:400;font-size:clamp(22px,2.4vw,27px);line-height:1.45}
+.note-big,.stat-row .num{font-family:var(--display);font-weight:500}
+.contact h2,.wordmark{font-family:var(--display);font-weight:500;letter-spacing:0;text-transform:uppercase}
+.contact h2 em{font-family:var(--serif);text-transform:none;font-size:.85em}
+.scribble{font-weight:400;font-size:19px}
+/* Bodoni Moda: pin optical size so hairlines stay visible at large sizes */
+.logo,.cs-hero h1,.note-big,.stat-row .num,.contact h2,.wordmark{font-variation-settings:"opsz" 28}
+
+/* Art-direction pass (matches home.css roles) */
+.scribble{font-size:17px}
+.note-big,.stat-row .num{font-family:var(--accent-font);font-weight:400}
+.cs-main h2 .n{font:400 12px/1 var(--pixel);letter-spacing:0;color:var(--burgundy)}
+.pull{border-left-color:var(--burgundy)}
+.nav a.link:hover{color:var(--burgundy)}
+
+/* Header logo: images/download.svg (inline). Reset inherited .logo text styles so the wordmark renders as authored */
+.logo{display:block;line-height:0;flex-shrink:0}
+.logo-mark{display:block;height:62px;width:auto;aspect-ratio:1200/420;text-transform:none;letter-spacing:normal;font-variation-settings:normal;font-style:normal}
+@media (max-width:560px){.logo-mark{height:50px}}
+@media (max-width:365px){.logo-mark{height:42px}}
+@media (max-width:340px){.logo-mark{height:36px}}
